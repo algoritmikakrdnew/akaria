@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /public/site {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == "eternallight1109@gmail.com";
+    }
+  }
+}
